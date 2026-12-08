@@ -410,7 +410,7 @@ func (c *Client) handleEditLabelCommand(args []string) error {
     }
     labelID := args[0]
     name := args[1]
-    color, err := strconv.Atoi(args[2])
+    color, err := strconv.ParseInt(args[2], 10, 32)
     if err != nil {
         c.Logger.Errorf("Invalid third argument: %v", err)
         return nil
